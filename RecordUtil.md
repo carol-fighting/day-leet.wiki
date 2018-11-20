@@ -17,7 +17,7 @@
         return ansList;
     }
  
-    private static void insertContent(String path,String content) {
+    public static void insertContent(String path,String content) {
         try {
             FileWriter fw = new FileWriter(path, true);
             BufferedWriter bw = new BufferedWriter(fw);

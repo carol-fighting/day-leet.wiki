@@ -2,6 +2,17 @@
     import java.lang.reflect.Method;
     import java.util.*;
 
+    public static void filterChildMap(Map childMap ) {
+        Iterator it = childMap.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry pair = (Map.Entry)it.next();
+            String keyName = (String)pair.getKey();
+            if (keyName.split(":").length >=3) {
+                it.remove();
+            }
+        }
+    }
+
     public static List orderList = new ArrayList<Class>(Arrays.asList(String.class));
 
     private static void filterAreadyDone(List<ClientDto> dtos, Class iClass) {
